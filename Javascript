@@ -1,0 +1,30 @@
+function fikrlarniKorsat() {
+    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
+    var h = "";
+    for (var i = royxat.length - 1; i >= 0; i--) {
+      h += "<p><b></b>" + "</p>";
+    }
+    var div = document.getElementById("fikrlar");
+    div.innerHTML = "";
+    for (var j = royxat.length - 1; j >= 0; j--) {
+      var p = document.createElement("p");
+      var b = document.createElement("b");
+      b.textContent = royxat[j].ism + ": ";
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(royxat[j].matn));
+      div.appendChild(p);
+    }
+  }
+
+  function fikrQosh() {
+    var ism = document.getElementById("ism").value.trim() || "Mehmon";
+    var matn = document.getElementById("matn").value.trim();
+    if (matn == "") { alert("Fikringizni yozing"); return; }
+    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
+    royxat.push({ism: ism, matn: matn});
+    localStorage.setItem("fikrlar", JSON.stringify(royxat));
+    document.getElementById("matn").value = "";
+    fikrlarniKorsat();
+  }
+
+  fikrlarniKorsat();
