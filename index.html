@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorixona</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Dorixona</h1>
+</header>
+
+<main>
+  <h2>Turlar jadvali</h2>
+  <table id="turlar"></table>
+
+  <h2>Dorilar jadvali</h2>
+  <table id="dorilar"></table>
+
+  <h2>So'rovlar</h2>
+  <button onclick="sorov1()">1. Narxi 50 000 dan yuqori</button>
+  <button onclick="sorov2()">2. Soni 10 tadan kam</button>
+  <button onclick="sorov3()">3. Dori turini ko'rsatish</button>
+
+  <h3 id="sarlavha">Natija</h3>
+  <table id="natija"></table>
+
+  <h2>Fikrlar</h2>
+  <input type="text" id="ism" placeholder="Ismingiz">
+  <textarea id="matn" rows="3" placeholder="Fikringiz"></textarea>
+  <button onclick="fikrQosh()">Yuborish</button>
+  <div id="fikrlar"></div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Dorixona</p>
+</footer>
+
+<script>
+  var turlar = [
+    {TurID: 1, TurNomi: "Og'riq qoldiruvchi"},
+    {TurID: 2, TurNomi: "Antibiotik"},
+    {TurID: 3, TurNomi: "Vitamin"},
+    {TurID: 4, TurNomi: "Shamollashga qarshi"}
+  ];
+
+  var dorilar = [
+    {DoriID: 1, Nomi: "Paratsetamol",  Narxi: 8000,  Soni: 120, TurID: 1},
+    {DoriID: 2, Nomi: "Analgin",       Narxi: 6000,  Soni: 8,   TurID: 1},
+    {DoriID: 3, Nomi: "Amoksitsillin", Narxi: 45000, Soni: 30,  TurID: 2},
+    {DoriID: 4, Nomi: "Azitromitsin",  Narxi: 65000, Soni: 5,   TurID: 2},
+    {DoriID: 5, Nomi: "S vitamini",    Narxi: 15000, Soni: 60,  TurID: 3},
+    {DoriID: 6, Nomi: "Multivitamin",  Narxi: 85000, Soni: 9,   TurID: 3},
+    {DoriID: 7, Nomi: "Teraflu",       Narxi: 55000, Soni: 25,  TurID: 4}
+  ];
+
+  var dh = ["DoriID", "Nomi", "Narxi", "Soni", "TurID"];
+
+  function turNomi(id) {
+    for (var i = 0; i < turlar.length; i++) {
+      if (turlar[i].TurID == id) return turlar[i].TurNomi;
+    }
+    return "";
+  }
+
+  function jadval(elementId, sarlavhalar, qatorlar) {
+    var h = "<tr>";
+    for (var i = 0; i < sarlavhalar.length; i++) {
+      h += "<th>" + sarlavhalar[i] + "</th>";
+    }
+    h += "</tr>";
+    for (var j = 0; j < qatorlar.length; j++) {
+      h += "<tr>";
+      for (var k = 0; k < qatorlar[j].length; k++) {
+        h += "<td>" + qatorlar[j][k] + "</td>";
+      }
+      h += "</tr>";
+    }
+    document.getElementById(elementId).innerHTML = h;
+  }
+
+  function dorilarQator(royxat) {
+    return royxat.map(function (d) {
+      return [d.DoriID, d.Nomi, d.Narxi, d.Soni, d.TurID];
+    });
+  }
+
+  jadval("turlar", ["TurID", "TurNomi"],
+    turlar.map(function (t) { return [t.TurID, t.TurNomi]; }));
+  jadval("dorilar", dh, dorilarQator(dorilar));
+
+  function sorov1() {
+    document.getElementById("sarlavha").textContent = "1-so'rov: Narxi 50 000 so'mdan yuqori dorilar";
+    var n = dorilar.filter(function (d) { return d.Narxi > 50000; });
+    jadval("natija", dh, dorilarQator(n));
+  }
+
+  function sorov2() {
+    document.getElementById("sarlavha").textContent = "2-so'rov: Soni 10 tadan kam dorilar";
+    var n = dorilar.filter(function (d) { return d.Soni < 10; });
+    jadval("natija", dh, dorilarQator(n));
+  }
+
+  function sorov3() {
+    document.getElementById("sarlavha").textContent = "3-so'rov: Dori turi";
+    var q = dorilar.map(function (d) {
+      return [d.Nomi, turNomi(d.TurID)];
+    });
+    jadval("natija", ["Dori nomi", "Dori turi"], q);
+  }
+
+  function fikrlarniKorsat() {
+    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
+    var div = document.getElementById("fikrlar");
+    div.innerHTML = "";
+    for (var j = royxat.length - 1; j >= 0; j--) {
+      var p = document.createElement("p");
+      var b = document.createElement("b");
+      b.textContent = royxat[j].ism + ": ";
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(royxat[j].matn));
+      div.appendChild(p);
+    }
+  }function fikrQosh() {
+    var ism = document.getElementById("ism").value.trim() || "Mehmon";
+    var matn = document.getElementById("matn").value.trim();
+    if (matn == "") {
+      alert("Fikringizni yozing");
+      return;
+    }
+    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
+    royxat.push({ism: ism, matn: matn});
+    localStorage.setItem("fikrlar", JSON.stringify(royxat));
+    document.getElementById("matn").value = "";
+    fikrlarniKorsat();
+  }
+
+  fikrlarniKorsat();
+</script>
+
+</body>
+</html>
