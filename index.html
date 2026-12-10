@@ -221,31 +221,37 @@
         <button type="submit">Fikr yuborish</button>
       </form>
 
-      <div id="fikrlar-royxati">
-        <p>Fikrlar yuklanmoqda...</p>
-      </div>
+      <div id="fikrlar-royxati"></div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Dorixona. Barcha huquqlar himoyalangan.</p>
+    <p>© 2026 Dorixona. Barcha huquqlar himoyalangan.</p>
   </footer>
 
   <script>
-    const DB_URL = "SIZNING_FIREBASE_DATABASE_URL"; // Masalan: https://sizning-loyiha-default-rtdb.firebaseio.com
-
     const form = document.getElementById("fikrForm");
     const ismInput = document.getElementById("ismInput");
     const matnInput = document.getElementById("matnInput");
     const royxat = document.getElementById("fikrlar-royxati");
 
-    function fikrlarniChizish(fikrlar) {
-      royxat.innerHTML = "";
-      if (!fikrlar.length) {
-        royxat.innerHTML = "<p>Hozircha fikrlar yo‘q. Birinchi bo‘lib fikr qoldiring!</p>";
-        return;
+    const boshlangichFikrlar = [
+      {
+        ism: "Madina",
+        matn: "Xizmat ko‘rsatish juda yaxshi, kerakli dorilarni tez topib berishdi.",
+        vaqt: "10.12.2026"
+      },
+      {
+        ism: "Javohir",
+        matn: "Narxlari qulay va farmatsevtlar muloyim ekan. Rahmat!",
+        vaqt: "09.12.2026"
       }
+    ];
 
+    let fikrlar = JSON.parse(localStorage.getItem("dorixona_fikrlar")) || boshlangichFikrlar;
+
+    function fikrlarniChizish() {
+      royxat.innerHTML = "";
       fikrlar.forEach((item) => {
         const karta = document.createElement("div");
         karta.className = "fikr-karta";
@@ -273,51 +279,22 @@
       });
     }
 
-    async function fikrlarniYuklash() {
-      if (!DB_URL || DB_URL === "SIZNING_FIREBASE_DATABASE_URL") {
-        royxat.innerHTML = "<p>Umumiy ko‘rinishi uchun DB_URL manzilini kiriting.</p>";
-        return;
-      }
-
-      try {
-        const res = await fetch(`${DB_URL}/fikrlar.json`);
-        const data = await res.json();
-        const list = data ? Object.values(data).reverse() : [];
-        fikrlarniChizish(list);
-      } catch (err) {
-        royxat.innerHTML = "<p>Fikrlarni yuklashda xatolik yuz berdi.</p>";
-      }
-    }
-
-    form.addEventListener("submit", async function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
       const ism = ismInput.value.trim();
       const matn = matnInput.value.trim();
       if (!ism || !matn) return;
 
-      if (!DB_URL || DB_URL === "SIZNING_FIREBASE_DATABASE_URL") {
-        alert("Avval DB_URL manzilini kiriting.");
-        return;
-      }
-
-      const yangiFikr = {
-        ism,
-        matn,
-        vaqt: new Date().toLocaleDateString("ru-RU")
-      };
-
-      await fetch(`${DB_URL}/fikrlar.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(yangiFikr)
-      });
+      const bugun = new Date().toLocaleDateString("ru-RU");
+      fikrlar.unshift({ ism, matn, vaqt: bugun });
+      localStorage.setItem("dorixona_fikrlar", JSON.stringify(fikrlar));
 
       ismInput.value = "";
       matnInput.value = "";
-      await fikrlarniYuklash();
+      fikrlarniChizish();
     });
 
-    fikrlarniYuklash();
+    fikrlarniChizish();
   </script>
 
 </body>
