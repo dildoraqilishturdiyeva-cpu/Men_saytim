@@ -1,144 +1,173 @@
-<!DOCTYPE html>
+
+  <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dorixona</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dorixona — Sog‘liq va G‘amxo‘rlik</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f9f6;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d8a5e, #15b37a);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    nav {
+      background-color: #096947;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      color: #0d8a5e;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #e2f2ec;
+      padding-bottom: 6px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    .feedback-box {
+      text-align: center;
+      background-color: #eef9f4;
+      border: 1px solid #bfe6d5;
+    }
+
+    .feedback-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #0d8a5e;
+      color: white;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .feedback-btn:hover {
+      background-color: #096947;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #096947;
+      color: white;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>Dorixona</h1>
-</header>
+  <header>
+    <h1>Dorixona</h1>
+    <p>Sifatli dori vositalari va ishonchli xizmat markazi</p>
+  </header>
 
-<main>
-  <h2>Turlar jadvali</h2>
-  <table id="turlar"></table>
+  <nav>
+    <a href="#biz-haqimizda">Biz haqimizda</a>
+    <a href="#xizmatlar">Xizmatlar</a>
+    <a href="#aloqa">Aloqa</a>
+    <a href="#fikrlar">Fikrlar</a>
+  </nav>
 
-  <h2>Dorilar jadvali</h2>
-  <table id="dorilar"></table>
+  <main>
+    <section id="biz-haqimizda">
+      <h2>Biz haqimizda</h2>
+      <p>
+        Dorixonamiz aholini sertifikatlangan, sifatli dori-darmonlar, vitaminlar hamda tibbiy buyumlar bilan ta’minlaydi. Tajribali farmatsevtlarimiz har doim sizga yordam berishga tayyor.
+      </p>
+    </section>
 
-  <h2>So'rovlar</h2>
-  <button onclick="sorov1()">1. Narxi 50 000 dan yuqori</button>
-  <button onclick="sorov2()">2. Soni 10 tadan kam</button>
-  <button onclick="sorov3()">3. Dori turini ko'rsatish</button>
+    <section id="xizmatlar">
+      <h2>Xizmatlarimiz</h2>
+      <ul>
+        <li>Retseptli va retseptsiz dori vositalari</li>
+        <li>Vitaminlar va biologik faol qo‘shimchalar</li>
+        <li>Ona va bola parvarishi mahsulotlari</li>
+        <li>Tibbiy o‘lchov asboblari (tonometr, termometr va boshqalar)</li>
+      </ul>
+    </section>
 
-  <h3 id="sarlavha">Natija</h3>
-  <table id="natija"></table>
+    <section id="aloqa">
+      <h2>Aloqa va ish vaqti</h2>
+      <p><strong>Ish vaqti:</strong> Har kuni 08:00 dan 22:00 gacha</p>
+      <p><strong>Telefon:</strong> +998 (90) 000-00-00</p>
+      <p><strong>Manzil:</strong> Shahar markazi, Dorixona ko‘chasi</p>
+    </section>
 
-  <h2>Fikrlar</h2>
-  <input type="text" id="ism" placeholder="Ismingiz">
-  <textarea id="matn" rows="3" placeholder="Fikringiz"></textarea>
-  <button onclick="fikrQosh()">Yuborish</button>
-  <div id="fikrlar"></div>
-</main>
+    <section id="fikrlar" class="feedback-box">
+      <h2>Fikrlar</h2>
+      <p>Dorixonamiz faoliyati haqida taklif va fikrlaringizni qoldiring:</p>
+      <a 
+        href="https://docs.google.com/forms/d/e/1FAIpQLSeHjNnXwqlBqcyZ3CVdh7UrDuWJ4sV3pScRzXF2axRbVin3eQ/viewform?usp=publish-editor" 
+        target="_blank" 
+        class="feedback-btn">
+        Fikr bildirish
+      </a>
+    </section>
+  </main>
 
-<footer>
-  <p>&copy; 2026 Dorixona</p>
-</footer>
-
-<script>
-  var turlar = [
-    {TurID: 1, TurNomi: "Og'riq qoldiruvchi"},
-    {TurID: 2, TurNomi: "Antibiotik"},
-    {TurID: 3, TurNomi: "Vitamin"},
-    {TurID: 4, TurNomi: "Shamollashga qarshi"}
-  ];
-
-  var dorilar = [
-    {DoriID: 1, Nomi: "Paratsetamol",  Narxi: 8000,  Soni: 120, TurID: 1},
-    {DoriID: 2, Nomi: "Analgin",       Narxi: 6000,  Soni: 8,   TurID: 1},
-    {DoriID: 3, Nomi: "Amoksitsillin", Narxi: 45000, Soni: 30,  TurID: 2},
-    {DoriID: 4, Nomi: "Azitromitsin",  Narxi: 65000, Soni: 5,   TurID: 2},
-    {DoriID: 5, Nomi: "S vitamini",    Narxi: 15000, Soni: 60,  TurID: 3},
-    {DoriID: 6, Nomi: "Multivitamin",  Narxi: 85000, Soni: 9,   TurID: 3},
-    {DoriID: 7, Nomi: "Teraflu",       Narxi: 55000, Soni: 25,  TurID: 4}
-  ];
-
-  var dh = ["DoriID", "Nomi", "Narxi", "Soni", "TurID"];
-
-  function turNomi(id) {
-    for (var i = 0; i < turlar.length; i++) {
-      if (turlar[i].TurID == id) return turlar[i].TurNomi;
-    }
-    return "";
-  }
-
-  function jadval(elementId, sarlavhalar, qatorlar) {
-    var h = "<tr>";
-    for (var i = 0; i < sarlavhalar.length; i++) {
-      h += "<th>" + sarlavhalar[i] + "</th>";
-    }
-    h += "</tr>";
-    for (var j = 0; j < qatorlar.length; j++) {
-      h += "<tr>";
-      for (var k = 0; k < qatorlar[j].length; k++) {
-        h += "<td>" + qatorlar[j][k] + "</td>";
-      }
-      h += "</tr>";
-    }
-    document.getElementById(elementId).innerHTML = h;
-  }
-
-  function dorilarQator(royxat) {
-    return royxat.map(function (d) {
-      return [d.DoriID, d.Nomi, d.Narxi, d.Soni, d.TurID];
-    });
-  }
-
-  jadval("turlar", ["TurID", "TurNomi"],
-    turlar.map(function (t) { return [t.TurID, t.TurNomi]; }));
-  jadval("dorilar", dh, dorilarQator(dorilar));
-
-  function sorov1() {
-    document.getElementById("sarlavha").textContent = "1-so'rov: Narxi 50 000 so'mdan yuqori dorilar";
-    var n = dorilar.filter(function (d) { return d.Narxi > 50000; });
-    jadval("natija", dh, dorilarQator(n));
-  }
-
-  function sorov2() {
-    document.getElementById("sarlavha").textContent = "2-so'rov: Soni 10 tadan kam dorilar";
-    var n = dorilar.filter(function (d) { return d.Soni < 10; });
-    jadval("natija", dh, dorilarQator(n));
-  }
-
-  function sorov3() {
-    document.getElementById("sarlavha").textContent = "3-so'rov: Dori turi";
-    var q = dorilar.map(function (d) {
-      return [d.Nomi, turNomi(d.TurID)];
-    });
-    jadval("natija", ["Dori nomi", "Dori turi"], q);
-  }
-
-  function fikrlarniKorsat() {
-    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
-    var div = document.getElementById("fikrlar");
-    div.innerHTML = "";
-    for (var j = royxat.length - 1; j >= 0; j--) {
-      var p = document.createElement("p");
-      var b = document.createElement("b");
-      b.textContent = royxat[j].ism + ": ";
-      p.appendChild(b);
-      p.appendChild(document.createTextNode(royxat[j].matn));
-      div.appendChild(p);
-    }
-  }function fikrQosh() {
-    var ism = document.getElementById("ism").value.trim() || "Mehmon";
-    var matn = document.getElementById("matn").value.trim();
-    if (matn == "") {
-      alert("Fikringizni yozing");
-      return;
-    }
-    var royxat = JSON.parse(localStorage.getItem("fikrlar") || "[]");
-    royxat.push({ism: ism, matn: matn});
-    localStorage.setItem("fikrlar", JSON.stringify(royxat));
-    document.getElementById("matn").value = "";
-    fikrlarniKorsat();
-  }
-
-  fikrlarniKorsat();
-</script>
+  <footer>
+    <p>© 2026 Dorixona. Barcha huquqlar himoyalangan.</p>
+  </footer>
 
 </body>
 </html>
