@@ -1,5 +1,4 @@
-
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
@@ -81,27 +80,84 @@
       margin-bottom: 8px;
     }
 
-    .feedback-box {
-      text-align: center;
+    .feedback-section {
       background-color: #eef9f4;
       border: 1px solid #bfe6d5;
     }
 
-    .feedback-btn {
-      display: inline-block;
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin-top: 15px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #b6dfd0;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    .feedback-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .feedback-form button {
       background-color: #0d8a5e;
       color: white;
-      text-decoration: none;
-      padding: 12px 26px;
+      border: none;
+      padding: 12px 24px;
       border-radius: 8px;
       font-size: 1rem;
       font-weight: bold;
+      cursor: pointer;
       transition: background 0.3s;
+      align-self: flex-start;
     }
 
-    .feedback-btn:hover {
+    .feedback-form button:hover {
       background-color: #096947;
+    }
+
+    #fikrlar-royxati {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fikr-karta {
+      background: white;
+      border-left: 4px solid #0d8a5e;
+      padding: 14px 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .fikr-tepa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .fikr-ism {
+      font-weight: 700;
+      color: #096947;
+    }
+
+    .fikr-vaqt {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .fikr-matn {
+      color: #333;
     }
 
     footer {
@@ -153,21 +209,91 @@
       <p><strong>Manzil:</strong> Shahar markazi, Dorixona ko‘chasi</p>
     </section>
 
-    <section id="fikrlar" class="feedback-box">
-      <h2>Fikrlar</h2>
-      <p>Dorixonamiz faoliyati haqida taklif va fikrlaringizni qoldiring:</p>
-      <a 
-        href="https://docs.google.com/forms/d/e/1FAIpQLSeHjNnXwqlBqcyZ3CVdh7UrDuWJ4sV3pScRzXF2axRbVin3eQ/viewform?usp=publish-editor" 
-        target="_blank" 
-        class="feedback-btn">
-        Fikr bildirish
-      </a>
+    <section id="fikrlar" class="feedback-section">
+      <h2>Mijozlar fikri</h2>
+      <p>Dorixonamiz haqida fikringizni qoldiring — u darhol pastda ko‘rinadi:</p>
+
+      <form class="feedback-form" id="fikrForm">
+        <input type="text" id="ismInput" placeholder="Ismingiz" required>
+        <textarea id="matnInput" placeholder="Fikringizni yozing..." required></textarea>
+        <button type="submit">Fikr yuborish</button>
+      </form>
+
+      <div id="fikrlar-royxati"></div>
     </section>
   </main>
 
   <footer>
     <p>© 2026 Dorixona. Barcha huquqlar himoyalangan.</p>
   </footer>
+
+  <script>
+    const form = document.getElementById("fikrForm");
+    const ismInput = document.getElementById("ismInput");
+    const matnInput = document.getElementById("matnInput");
+    const royxat = document.getElementById("fikrlar-royxati");
+
+    const boshlangichFikrlar = [
+      {
+        ism: "Madina",
+        matn: "Xizmat ko‘rsatish juda yaxshi, kerakli dorilarni tez topib berishdi.",
+        vaqt: "10.12.2026"
+      },
+      {
+        ism: "Javohir",
+        matn: "Narxlari qulay va farmatsevtlar muloyim ekan. Rahmat!",
+        vaqt: "09.12.2026"
+      }
+    ];
+
+    let fikrlar = JSON.parse(localStorage.getItem("dorixona_fikrlar")) || boshlangichFikrlar;
+
+    function fikrlarniChizish() {
+      royxat.innerHTML = "";
+      fikrlar.forEach((item) => {
+        const karta = document.createElement("div");
+        karta.className = "fikr-karta";
+
+        const tepa = document.createElement("div");
+        tepa.className = "fikr-tepa";
+
+        const ismEl = document.createElement("span");
+        ismEl.className = "fikr-ism";
+        ismEl.textContent = item.ism;
+
+        const vaqtEl = document.createElement("span");
+        vaqtEl.className = "fikr-vaqt";
+        vaqtEl.textContent = item.vaqt;
+
+        const matnEl = document.createElement("p");
+        matnEl.className = "fikr-matn";
+        matnEl.textContent = item.matn;
+
+        tepa.appendChild(ismEl);
+        tepa.appendChild(vaqtEl);
+        karta.appendChild(tepa);
+        karta.appendChild(matnEl);
+        royxat.appendChild(karta);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ism = ismInput.value.trim();
+      const matn = matnInput.value.trim();
+      if (!ism || !matn) return;
+
+      const bugun = new Date().toLocaleDateString("ru-RU");
+      fikrlar.unshift({ ism, matn, vaqt: bugun });
+      localStorage.setItem("dorixona_fikrlar", JSON.stringify(fikrlar));
+
+      ismInput.value = "";
+      matnInput.value = "";
+      fikrlarniChizish();
+    });
+
+    fikrlarniChizish();
+  </script>
 
 </body>
 </html>
